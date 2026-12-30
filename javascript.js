@@ -21,39 +21,40 @@ function getHumanChoice() {
   return choice.trim().toLowerCase();
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-function playRound(humanSelection, computerSelection) {
-  if (humanSelection === computerSelection) {
-    console.log(`The tie! ${humanSelection} has the same pick ${computerSelection}. Your score:${humanScore} and Computer score:${computerScore}`);
-    return;
-  }
-  else if (humanSelection === "scissors" && computerSelection === "paper") {
-    console.log(`You win! ${humanSelection} beats ${computerSelection}. Your score:${humanScore} and Computer score:${computerScore}`);
-    return ++humanScore;
-  }
-  else if (humanSelection === "rock" && computerSelection === "scissors") {
-    console.log(`You win! ${humanSelection} beats ${computerSelection}. Your score:${humanScore} and Computer score:${computerScore}`);
-    return ++humanScore;
-  }
-  else if (humanSelection === "paper" && computerSelection === "rock") {
-    console.log(`You win! ${humanSelection} beats ${computerSelection}. Your score:${humanScore} and Computer score:${computerScore}`);
-    return ++humanScore;
-  }
-  else {
-    console.log(`You lose! ${computerSelection} beats ${humanSelection}. Your score:${humanScore} and Computer score:${computerScore}`);
-    return ++computerScore;
-  }
-}
 function playGame() {
 
   let humanScore = 0;
   let computerScore = 0;
 
-  playRound()
+  function playRound(humanSelection, computerSelection) {
+    if (humanSelection === computerSelection) {
+      console.log(`The tie! Both have the same pick "${humanSelection}". Your score: ${humanScore} and Computer score: ${computerScore}`);
+    }
+    else if (humanSelection === "scissors" && computerSelection === "paper") {
+      ++humanScore;
+      console.log(`You win! ${humanSelection} beats ${computerSelection}. Your score: ${humanScore} and Computer score: ${computerScore}`);
+    }
+    else if (humanSelection === "rock" && computerSelection === "scissors") {
+      ++humanScore;
+      console.log(`You win! ${humanSelection} beats ${computerSelection}. Your score: ${humanScore} and Computer score: ${computerScore}`);
+    }
+    else if (humanSelection === "paper" && computerSelection === "rock") {
+      ++humanScore;
+      console.log(`You win! ${humanSelection} beats ${computerSelection}. Your score: ${humanScore} and Computer score: ${computerScore}`);
+    }
+    else {
+      ++computerScore;
+      console.log(`You lose! ${computerSelection} beats ${humanSelection}. Your score: ${humanScore} and Computer score: ${computerScore}`);
+    }
+  }
 
-  for (let i = 0; i <= 5; i++) {
-
+  while (computerScore < 5 && humanScore < 5) {
+    const humanChoice = getHumanChoice();
+    if(humanChoice === null){
+      break;
+    }
+    const computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
   }
 }
+playGame()
